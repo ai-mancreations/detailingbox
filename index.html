@@ -328,6 +328,31 @@
   .menu-row .name{ font-size:14px; font-weight:600; }
   .menu-row .desc{ display:block; font-family:var(--mono); font-size:10px; letter-spacing:0.03em; color:var(--muted-dim); margin-top:3px; text-transform:none; }
 
+
+  /* ---------- Interactive service cards ---------- */
+  .menu-grid{perspective:1400px;gap:12px;background:transparent;border:0;}
+  .menu-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(199,205,211,.12);
+    min-height:100%;transform-style:preserve-3d;transition:transform .22s ease,border-color .3s ease,background .3s ease;
+    background:linear-gradient(145deg,rgba(28,32,37,.98),rgba(13,15,18,.98));}
+  .menu-card:before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;pointer-events:none;
+    background:radial-gradient(420px circle at var(--spot-x,50%) var(--spot-y,0%),rgba(111,168,201,.17),transparent 58%);transition:opacity .3s ease;}
+  .menu-card:after{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--red),var(--steel),transparent);transform:scaleX(.15);transform-origin:left;transition:transform .45s ease;}
+  .menu-card:hover{border-color:rgba(111,168,201,.42);background:linear-gradient(145deg,#20262b,#101316);}
+  .menu-card:hover:before{opacity:1}.menu-card:hover:after{transform:scaleX(1)}
+  .service-index{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;font:10px var(--mono);letter-spacing:.18em;color:var(--muted-dim);text-transform:uppercase;}
+  .service-index span:last-child{color:var(--steel)}
+  .menu-card .icon-wrap{width:48px;height:48px;padding:9px;border:1px solid rgba(111,168,201,.2);border-radius:50%;background:rgba(111,168,201,.06);transition:transform .35s ease,background .35s ease;}
+  .menu-card:hover .icon-wrap{transform:translateY(-3px) rotate(-8deg);background:rgba(111,168,201,.13)}
+  .menu-card h3{font-size:13px;letter-spacing:.16em;min-height:32px}
+  .menu-card .menu-row{transition:padding-left .25s ease,border-color .25s ease}
+  .menu-card:hover .menu-row{padding-left:5px;border-color:rgba(111,168,201,.16)}
+  .service-book{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:16px;border-top:1px solid rgba(199,205,211,.14);
+    color:var(--ink);font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;}
+  .service-book b{font-size:18px;font-weight:400;color:var(--red);transition:transform .25s ease}
+  .service-book:hover b{transform:translateX(5px)}
+  @media(max-width:560px){.menu-grid{gap:10px}.menu-card{padding:26px 22px}.menu-card:hover{transform:none!important}}
+  @media(prefers-reduced-motion:reduce){.menu-card,.menu-card:before,.menu-card:after,.menu-card *{transition:none!important}}
+
   /* ---------- Complete Care pillars ---------- */
   .lifestyle{ border-top:1px solid var(--panel-line); background:var(--panel); }
   .pillar-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--panel-line); border:1px solid var(--panel-line); max-width:1200px; }
@@ -766,40 +791,48 @@
   </div>
 
   <div class="menu-grid reveal">
-    <div class="menu-card">
+    <div class="menu-card" data-service="paint protection film">
+      <div class="service-index"><span>Service / 01</span><span>THE DETAILING BOX</span></div>
       <div class="icon-wrap"><svg viewBox="0 0 40 40"><rect class="stroke" x="8" y="8" width="24" height="24" rx="2"/><path class="stroke" d="M8,8 L32,32 M16,8 L32,24 M8,16 L24,32"/></svg></div>
       <h3>Paint Protection Film</h3>
       <div class="menu-row"><div><span class="name">Self-Healing PPF</span><span class="desc">invisible shield against scratches &amp; chips</span></div></div>
       <div class="menu-row"><div><span class="name">Stone Chip &amp; Swirl Protection</span><span class="desc">road debris, UV rays, bird droppings</span></div></div>
       <div class="menu-row"><div><span class="name">Gloss &amp; Matte Finishes</span><span class="desc">preserves factory finish</span></div></div>
       <div class="menu-row"><div><span class="name">Full Body &amp; Partial Coverage</span><span class="desc">cars, sports cars &amp; superbikes</span></div></div>
+      <a class="service-book" href="https://wa.me/918808848588?text=Hi%2C%20I'd%20like%20to%20book%20a%20free%20inspection%20for%20Paint%20Protection%20Film%20at%20The%20Detailing%20Box." target="_blank" rel="noopener" aria-label="Book Paint Protection Film on WhatsApp"><span>Discuss this service</span><b aria-hidden="true">↗</b></a>
     </div>
 
-    <div class="menu-card">
+    <div class="menu-card" data-service="ceramic coating">
+      <div class="service-index"><span>Service / 02</span><span>THE DETAILING BOX</span></div>
       <div class="icon-wrap"><svg viewBox="0 0 40 40"><path class="stroke" d="M20,6 C13,15 8,21 8,27 C8,34 13,38 20,38 C27,38 32,34 32,27 C32,21 27,15 20,6 Z"/><path class="stroke" d="M14,25 C14,30 17,33 20,33"/></svg></div>
       <h3>Ceramic Coating</h3>
       <div class="menu-row"><div><span class="name">Nano Ceramic Coating</span><span class="desc">deep gloss, hydrophobic surface</span></div></div>
       <div class="menu-row"><div><span class="name">Weather &amp; Oxidation Protection</span><span class="desc">chemicals, water spots, UV damage</span></div></div>
       <div class="menu-row"><div><span class="name">Ceramic Maintenance Wash</span><span class="desc">pH-balanced, coating-safe</span></div></div>
       <div class="menu-row"><div><span class="name">Cars, SUVs &amp; Superbikes</span><span class="desc">reduces upkeep, keeps it cleaner longer</span></div></div>
+      <a class="service-book" href="https://wa.me/918808848588?text=Hi%2C%20I'd%20like%20to%20book%20a%20free%20inspection%20for%20Ceramic%20Coating%20at%20The%20Detailing%20Box." target="_blank" rel="noopener" aria-label="Book Ceramic Coating on WhatsApp"><span>Discuss this service</span><b aria-hidden="true">↗</b></a>
     </div>
 
-    <div class="menu-card">
+    <div class="menu-card" data-service="premium detailing">
+      <div class="service-index"><span>Service / 03</span><span>THE DETAILING BOX</span></div>
       <div class="icon-wrap"><svg viewBox="0 0 40 40"><circle class="stroke" cx="20" cy="20" r="14"/><circle class="stroke" cx="20" cy="20" r="6"/><line class="stroke" x1="20" y1="4" x2="20" y2="10"/><line class="stroke" x1="20" y1="30" x2="20" y2="36"/></svg></div>
       <h3>Premium Detailing</h3>
       <div class="menu-row"><div><span class="name">Exterior &amp; Interior Deep Clean</span><span class="desc">paint correction, machine polish</span></div></div>
       <div class="menu-row"><div><span class="name">Leather &amp; Plastic Restoration</span><span class="desc">engine bay &amp; alloy wheel detailing</span></div></div>
       <div class="menu-row"><div><span class="name">Headlight Restoration</span><span class="desc">chrome polishing, convertible roofs</span></div></div>
       <div class="menu-row"><div><span class="name">Motorcycle Detailing</span><span class="desc">sports bikes to touring machines</span></div></div>
+      <a class="service-book" href="https://wa.me/918808848588?text=Hi%2C%20I'd%20like%20to%20book%20a%20free%20inspection%20for%20Premium%20Detailing%20at%20The%20Detailing%20Box." target="_blank" rel="noopener" aria-label="Book Premium Detailing on WhatsApp"><span>Discuss this service</span><b aria-hidden="true">↗</b></a>
     </div>
 
-    <div class="menu-card">
+    <div class="menu-card" data-service="mechanical repairs">
+      <div class="service-index"><span>Service / 04</span><span>THE DETAILING BOX</span></div>
       <div class="icon-wrap"><svg viewBox="0 0 40 40"><path class="stroke" d="M8,24 L14,24 L17,16 L23,32 L26,20 L29,24 L34,24"/><circle class="stroke" cx="20" cy="24" r="16"/></svg></div>
       <h3>Mechanical Repairs</h3>
       <div class="menu-row"><div><span class="name">Engine &amp; Transmission Repairs</span><span class="desc">diagnostics to full rebuilds</span></div></div>
       <div class="menu-row"><div><span class="name">Suspension, Brakes &amp; Clutch</span><span class="desc">genuine-quality replacement parts</span></div></div>
       <div class="menu-row"><div><span class="name">Electrical &amp; AC Repairs</span><span class="desc">gas refilling, ECU diagnostics</span></div></div>
       <div class="menu-row"><div><span class="name">Accident Repairs &amp; Repainting</span><span class="desc">computerized colour matching</span></div></div>
+      <a class="service-book" href="https://wa.me/918808848588?text=Hi%2C%20I'd%20like%20to%20book%20a%20free%20inspection%20for%20Mechanical%20Repairs%20at%20The%20Detailing%20Box." target="_blank" rel="noopener" aria-label="Book Mechanical Repairs on WhatsApp"><span>Discuss this service</span><b aria-hidden="true">↗</b></a>
     </div>
   </div>
 </section>
@@ -1312,6 +1345,26 @@
   window.addEventListener('scroll', onScroll, { passive:true });
   window.addEventListener('resize', function(){ measureHero(); heroSettled = false; resizeCarCanvas(); onScroll(); });
   update();
+
+
+  /* Subtle pointer-driven 3D tilt and light tracking for service cards */
+  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.menu-card').forEach(function(card){
+      card.addEventListener('pointermove', function(event){
+        var rect = card.getBoundingClientRect();
+        var x = (event.clientX - rect.left) / rect.width;
+        var y = (event.clientY - rect.top) / rect.height;
+        card.style.setProperty('--spot-x', (x * 100) + '%');
+        card.style.setProperty('--spot-y', (y * 100) + '%');
+        card.style.transform = 'perspective(900px) rotateX(' + ((.5-y)*4) + 'deg) rotateY(' + ((x-.5)*5) + 'deg) translateY(-3px)';
+      });
+      card.addEventListener('pointerleave', function(){
+        card.style.transform = '';
+        card.style.setProperty('--spot-x','50%');
+        card.style.setProperty('--spot-y','0%');
+      });
+    });
+  }
 
   /* Scroll-reveal for lower sections */
   var revealEls = document.querySelectorAll('.reveal');
